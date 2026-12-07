@@ -5,6 +5,11 @@ All notable changes to this project are documented here. This project follows
 
 ## [Unreleased]
 
+### Security
+- **The locked development dependency `filelock` is updated to 4.3.3.**
+  This addresses the vulnerabilities reported against 4.2.4 in the
+  dependency audit; production dependencies are unaffected.
+
 ### Added
 - **The audit can price a bill from PG&E's own interval export.**
   `audit reconcile --readings green-button` (and `audit run`) prices each
