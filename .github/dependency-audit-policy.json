@@ -1,0 +1,37 @@
+{
+  "expires": "2027-01-25",
+  "packages": [
+    {
+      "name": "orjson",
+      "version": "3.13.0",
+      "advisories": [
+        "PYSEC-2026-4403",
+        "PYSEC-2026-4404",
+        "PYSEC-2026-4405",
+        "PYSEC-2026-4406"
+      ]
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "advisories": [
+        "CVE-2026-137940"
+      ]
+    }
+  ],
+  "audits": [
+    "development"
+  ],
+  "dependency_paths": {
+    "development": [
+      "dev dependency group -> pytest-homeassistant-custom-component -> homeassistant==2026.11.2 -> orjson==3.13.0",
+      "dev dependency group -> pytest-homeassistant-custom-component -> homeassistant==2026.11.2 -> pillow==13.0.0",
+      "webrtc-models==0.3.0 (Home Assistant test stack) -> orjson==3.13.0"
+    ]
+  },
+  "reachability": "Both reach only the development graph, through the Home Assistant test stack. TariffKit and its tests do not import orjson or PIL directly; Home Assistant uses orjson while the integration tests run, on test data. The production extras include neither. No release of either package fixes these advisories yet.",
+  "tracking": [
+    "https://pypi.org/project/orjson/",
+    "https://pypi.org/project/pillow/"
+  ]
+}
