@@ -29,7 +29,7 @@ finding rather than hiding policy exceptions.
 
 Both audits must come back clean. An advisory that cannot be fixed yet -- one
 pinned by an upstream dependency, say -- may be accepted temporarily by adding
-`.github/dependency-audit-policy.json`, naming the package, version and exact
+`.github/dependency-audit-policy.json`, naming each package, version and exact
 advisories, why they are not reachable from TariffKit, and an expiry date. An
 `audits` list limits it to `production` or `development`; without one it
 covers both. CI then requires each covered audit to report exactly those
@@ -37,9 +37,8 @@ package, version and advisory tuples, and every other audit to come back
 clean, so a missing or additional finding fails, and the policy expires
 automatically, forcing review even if upstream has not released fixed pins.
 
-None is in force. The last, for `pillow==12.3.0` in the development audit, was
-retired by overriding Home Assistant's exact pin with `[tool.uv]
-override-dependencies`, and the override itself is gone: the Home Assistant
-2026.11 test stack requires Pillow 13 on its own.
+One is in force, for the development audit only: `orjson==3.13.0` and
+`pillow==13.0.0`, which reach the lock through the Home Assistant test stack and
+have no fixed release. It expires 2027-01-25.
 
 [report]: https://github.com/eman/tariffkit/security/advisories/new

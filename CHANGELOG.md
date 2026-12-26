@@ -5,6 +5,12 @@ All notable changes to this project are documented here. This project follows
 
 ## [Unreleased]
 
+### Security
+- Lock docutils 0.23.1 and pypdf 7.2.0, which fix published advisories.
+- Accept, in the development audit only and until 2027-01-25, the advisories
+  against orjson 3.13.0 and Pillow 13.0.0. Neither has a fixed release, and
+  neither is part of the production extras.
+
 ### Added
 - **The audit can price a bill from PG&E's own interval export.**
   `audit reconcile --readings green-button` (and `audit run`) prices each

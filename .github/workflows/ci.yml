@@ -76,7 +76,8 @@ jobs:
           from pathlib import Path
 
           # No policy file means no accepted exceptions: both graphs must audit
-          # clean. One that exists names the exact advisories accepted, and the
+          # clean. One that exists names the exact advisories accepted for each
+          # package, and the
           # audits they are accepted in (both, unless it says otherwise), until
           # it expires. An audit the policy does not name must still be clean.
           policy_path = Path(".github/dependency-audit-policy.json")
@@ -85,8 +86,9 @@ jobs:
           if policy_path.exists():
               policy = json.loads(policy_path.read_text())
               advisories = frozenset(
-                  (policy["package"]["name"], policy["package"]["version"], advisory)
-                  for advisory in policy["advisories"]
+                  (package["name"], package["version"], advisory)
+                  for package in policy["packages"]
+                  for advisory in package["advisories"]
               )
               for scope in policy.get("audits", scopes):
                   if scope not in accepted:
